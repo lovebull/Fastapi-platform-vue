@@ -1,8 +1,8 @@
 """init tables
 
-Revision ID: b6a31168d666
+Revision ID: 60438da339d1
 Revises: 
-Create Date: 2025-12-31 17:14:04.226890
+Create Date: 2026-01-08 20:57:27.496819
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
-revision: str = 'b6a31168d666'
+revision: str = '60438da339d1'
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -28,7 +28,7 @@ def upgrade() -> None:
     sa.Column('priority', sa.Integer(), nullable=True, comment='优先级: 0普通/1重要/2紧急'),
     sa.Column('is_top', sa.Boolean(), nullable=True, comment='是否置顶'),
     sa.Column('target_type', sa.String(length=20), nullable=True, comment='接收范围类型: all/dept/role/user'),
-    sa.Column('target_ids', postgresql.JSONB(astext_type=sa.Text()), nullable=True, comment='接收目标ID列表'),
+    sa.Column('target_ids', sa.JSON(), nullable=True, comment='接收目标ID列表'),
     sa.Column('publish_time', sa.DateTime(), nullable=True, comment='发布时间'),
     sa.Column('expire_time', sa.DateTime(), nullable=True, comment='过期时间'),
     sa.Column('publisher_id', sa.String(length=50), nullable=True, comment='发布人ID'),

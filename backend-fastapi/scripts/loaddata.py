@@ -102,7 +102,7 @@ async def load_data(file_path: str):
                 
                 # 创建实例
                 instance = model_class(**fields)
-                session.add(instance)
+                session.merge(instance)
                 
                 success_count += 1
                 
